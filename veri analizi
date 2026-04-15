@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>AI Fake Hesap Analiz</title>
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 50px;
+}
+
+.box {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  margin: auto;
+  box-shadow: 0 0 20px #000;
+}
+
+input {
+  padding: 10px;
+  width: 90%;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: #38bdf8;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+#sonuc {
+  margin-top: 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🤖 AI Fake Hesap Analiz Sistemi</h1>
+
+<div class="box">
+  <input id="user" placeholder="Kullanıcı adı gir">
+  <button onclick="analiz()">Analiz Et</button>
+  <div id="sonuc"></div>
+</div>
+
+<script>
+function analiz() {
+  let u = document.getElementById("user").value;
+  let score = 50;
+
+  if(u.length < 5) score -= 20;
+  if(u.includes("bot")) score -= 30;
+  if(u.includes("fake")) score -= 25;
+  if(u.match(/[0-9]{4,}/)) score -= 10;
+  if(u.length > 8) score += 15;
+
+  if(score > 80) {
+    document.getElementById("sonuc").innerHTML = "🟢 Gerçek Hesap ("+score+"/100)";
+  } else if(score > 50) {
+    document.getElementById("sonuc").innerHTML = "🟡 Şüpheli Hesap ("+score+"/100)";
+  } else {
+    document.getElementById("sonuc").innerHTML = "🔴 Fake Olabilir ("+score+"/100)";
+  }
+}
+</script>
+
+</body>
+</html>
